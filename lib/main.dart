@@ -1,8 +1,10 @@
 import 'package:dishtritech_notes/features/auth/pages/login_page.dart';
 import 'package:dishtritech_notes/features/auth/pages/signup_page.dart';
+import 'package:dishtritech_notes/features/auth/providers/auth_provider.dart';
 import 'package:dishtritech_notes/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,9 +21,12 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: SignupPage(),
+    return MultiProvider(
+      providers: [ChangeNotifierProvider(create: (_) => AuthProvider())],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: SignupPage(),
+      ),
     );
   }
 }
